@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>HeartPaws — Caring for Animals</title>
+  <meta name="description" content="HeartPaws animal charity: mission, programs, volunteer & donate." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0f1720; --card:#0c1318; --muted:#9aa4b2; --text:#e8eef7; --accent:#60c48a; --accent-2:#39a3ff; --glass: rgba(255,255,255,0.04);
+      --radius:14px; --maxw:1100px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:linear-gradient(180deg,#071018 0%, #08131a 100%);color:var(--text);font-family:Inter,system-ui,Arial;line-height:1.5}
+    a{color:inherit}
+    .container{max-width:var(--maxw);margin:0 auto;padding:20px}
+
+    /* Header */
+    header{position:sticky;top:0;background:linear-gradient(180deg, rgba(2,6,12,0.6), rgba(2,6,12,0.3));backdrop-filter: blur(6px);border-bottom:1px solid rgba(255,255,255,0.03);z-index:40}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700}
+    .logo{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));font-weight:800}
+    nav ul{display:flex;gap:14px;list-style:none;margin:0;padding:0}
+    nav a{padding:8px 10px;border-radius:10px;color:var(--muted);font-weight:600}
+    nav a:hover,nav a.active{color:var(--text);background:var(--glass)}
+    .cta{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#04221a;padding:8px 12px;border-radius:10px;font-weight:700}
+    .menu-btn{display:none;background:none;border:0;color:var(--text);font-size:26px}
+
+    @media(max-width:880px){nav ul{display:none;position:absolute;left:12px;right:12px;top:68px;flex-direction:column;background:rgba(6,10,14,0.9);padding:12px;border-radius:12px}nav ul.open{display:flex}.menu-btn{display:block}} 
+
+    /* Hero */
+    .hero{padding:56px 0;display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center}
+    .eyebrow{display:inline-block;background:var(--glass);padding:6px 10px;border-radius:999px;color:var(--accent);font-weight:700}
+    h1{font-size:clamp(28px,4.8vw,48px);margin:16px 0}
+    p.lead{color:var(--muted);max-width:56ch}
+    .hero-ctas{margin-top:18px;display:flex;gap:12px;flex-wrap:wrap}
+    .card-hero{background:linear-gradient(180deg,var(--card), rgba(8,14,18,0.6));border-radius:16px;padding:12px;box-shadow:0 8px 30px rgba(2,6,12,0.6)}
+    .hero-media{border-radius:12px;overflow:hidden}
+    .hero-media img{width:100%;height:100%;object-fit:cover;display:block}
+
+    @media(max-width:980px){.hero{grid-template-columns:1fr}.hero-media{order:-1}}
+
+    /* Sections */
+    section{padding:48px 0}
+    .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:18px}
+    .section-head h2{margin:0}
+    .sub{color:var(--muted);margin-top:6px}
+
+    /* Programs grid */
+    .grid{display:grid;gap:16px}
+    .programs{grid-template-columns:repeat(3,1fr)}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:16px;border-radius:var(--radius);box-shadow:0 6px 20px rgba(2,6,12,0.6);border:1px solid rgba(255,255,255,0.03)}
+    .program img{width:100%;height:160px;object-fit:cover;border-radius:10px;margin-bottom:12px}
+    .program h3{margin:6px 0}
+
+    @media(max-width:1100px){.programs{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:720px){.programs{grid-template-columns:1fr}}
+
+    /* Impact row */
+    .impact{display:flex;gap:12px;align-items:stretch}
+    .stat{flex:1;padding:18px;border-radius:12px;background:var(--glass);text-align:center}
+    .stat h3{margin:6px 0;font-size:22px}
+
+    @media(max-width:720px){.impact{flex-direction:column}}
+
+    /* Donate block */
+    .donate-panel{display:flex;gap:16px;align-items:center;padding:18px;border-radius:12px;background:linear-gradient(90deg, rgba(96,196,138,0.09), rgba(57,163,255,0.04));border:1px solid rgba(255,255,255,0.03)}
+    .donate-controls{display:flex;gap:8px;flex-wrap:wrap}
+    .pill{background:rgba(255,255,255,0.04);padding:8px 12px;border-radius:999px;cursor:pointer}
+    .pill.active{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#04221a}
+    .donate-amount{font-weight:800;font-size:20px}
+
+    /* Contact */
+    form{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    @media(max-width:720px){form{grid-template-columns:1fr}}
+    input,textarea,select{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.04);padding:10px;border-radius:10px;color:var(--text)}
+    textarea{min-height:110px}
+
+    footer{padding:24px 0;text-align:center;color:var(--muted);font-size:14px}
+
+    /* Reveal */
+    .reveal{opacity:0;transform:translateY(16px);transition:all .6s cubic-bezier(.2,.9,.2,1)}
+    .reveal.show{opacity:1;transform:none}
+
+    /* back to top */
+    .top{position:fixed;right:18px;bottom:18px;background:var(--card);padding:10px;border-radius:10px;display:none}
+    .top.show{display:block}
+
+    /* small helpers */
+    .flex{display:flex;gap:12px;align-items:center}
+    .muted{color:var(--muted)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand"><div class="logo">HP</div><div>HeartPaws</div></div>
+      <nav>
+        <button class="menu-btn" aria-label="menu">☰</button>
+        <ul id="menu">
+          <li><a href="#mission">Mission</a></li>
+          <li><a href="#programs">Programs</a></li>
+          <li><a href="#donate">Donate</a></li>
+          <li><a href="#volunteer">Volunteer</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="cta" href="#donate">Donate</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="eyebrow">We rescue • rehabilitate • rehome</span>
+        <h1>Give animals a second chance<br><span class="muted">Support rescue, medical care, and loving foster homes.</span></h1>
+        <p class="lead">HeartPaws is a non-profit dedicated to rescuing abandoned and injured animals, providing medical care, and connecting them with forever homes. Join us — donate, volunteer, or spread the word.</p>
+        <div class="hero-ctas">
+          <a class="cta" href="#donate">Donate Now</a>
+          <a class="pill" href="#volunteer">Become a Volunteer</a>
+        </div>
+      </div>
+      <aside class="card-hero">
+        <div class="hero-media"><img src="https://picsum.photos/640/420?animal" alt="rescued dog"></div>
+        <div style="display:flex;justify-content:space-between;margin-top:12px;align-items:center">
+          <div class="muted">Open hours: Mon-Sun</div>
+          <div style="font-weight:800">(123) 456-7890</div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="mission" class="reveal">
+      <div class="section-head">
+        <div>
+          <h2>Our Mission</h2>
+          <p class="sub">Compassion-driven rescue, treatment, and placement.</p>
+        </div>
+      </div>
+      <div class="card">
+        <p>We believe every animal deserves a safe home and compassionate care. We rescue animals in need, provide veterinary treatment, rehabilitate them through foster care, and help them find loving families. We're committed to education and community programs that reduce abandonment and promote responsible pet ownership.</p>
+      </div>
+    </section>
+
+    <section id="programs" class="reveal">
+      <div class="section-head"><h2>Programs</h2><p class="sub">How we make impact across the community.</p></div>
+      <div class="grid programs">
+        <article class="program card reveal">
+          <img src="https://picsum.photos/800/500?2" alt="medical care">
+          <h3>Emergency Medical Care</h3>
+          <p class="muted">Immediate surgery and ongoing treatment for injured and sick animals.</p>
+        </article>
+        <article class="program card reveal">
+          <img src="https://picsum.photos/800/500?3" alt="foster">
+          <h3>Foster & Rehabilitation</h3>
+          <p class="muted">Temporary homes and behavior rehab to prepare animals for adoption.</p>
+        </article>
+        <article class="program card reveal">
+          <img src="https://picsum.photos/800/500?4" alt="community">
+          <h3>Community Outreach</h3>
+          <p class="muted">Low-cost clinics, spay/neuter drives, and education in schools.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="section-head"><h2>Impact</h2><p class="sub">Numbers that show the difference your support makes.</p></div>
+      <div class="impact">
+        <div class="stat card reveal"><div style="font-size:28px;font-weight:800">1,254</div><div class="muted">Animals Rescued</div></div>
+        <div class="stat card reveal"><div style="font-size:28px;font-weight:800">892</div><div class="muted">Adopted</div></div>
+        <div class="stat card reveal"><div style="font-size:28px;font-weight:800">47</div><div class="muted">Community Clinics</div></div>
+      </div>
+    </section>
+
+    <section id="donate" class="reveal">
+      <div class="section-head"><h2>Ways to Donate</h2><p class="sub">One-time gifts, monthly sponsorship, or supplies — every bit helps.</p></div>
+
+      <div class="donate-panel">
+        <div style="flex:1">
+          <div style="font-weight:800;font-size:20px">Support a life today</div>
+          <p class="muted">Choose an amount or enter your own — secure checkout powered by your chosen processor.</p>
+          <div class="donate-controls" style="margin-top:12px">
+            <button class="pill" data-amt="500">₹500</button>
+            <button class="pill" data-amt="1000">₹1,000</button>
+            <button class="pill" data-amt="2500">₹2,500</button>
+            <button class="pill" data-amt="5000">₹5,000</button>
+            <input id="customAmt" type="number" min="50" placeholder="Other amount (₹)" style="padding:8px 10px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--text);width:160px">
+          </div>
+        </div>
+        <div style="width:260px;text-align:right">
+          <div class="donate-amount" id="previewAmt">₹1,000</div>
+          <div style="margin-top:10px"><button id="donateBtn" class="cta">Donate</button></div>
+        </div>
+      </div>
+
+      <div style="margin-top:14px;color:var(--muted);font-size:13px">Note: This demo does not include a payment gateway. To accept payments, integrate Stripe/PayPal or your preferred processor and replace the donate button handler with a secure checkout call.</div>
+    </section>
+
+    <section id="volunteer" class="reveal">
+      <div class="section-head"><h2>Volunteer</h2><p class="sub">Help hands-on in care, events, or foster programs.</p></div>
+      <div class="card">
+        <p>Volunteers are the backbone of HeartPaws — help with feeding, transport, adoption events, foster coordination, or education. Fill the form below and we will get back to you with shift options.</p>
+      </div>
+    </section>
+
+    <section id="contact" class="reveal">
+      <div class="section-head"><h2>Contact & Sign-up</h2><p class="sub">Get in touch for adoptions, volunteering, or donations.</p></div>
+      <form id="contactForm">
+        <input name="name" placeholder="Full name" required>
+        <input name="email" type="email" placeholder="Email address" required>
+        <input name="phone" placeholder="Phone (optional)">
+        <select name="interest"><option>Adopt</option><option>Volunteer</option><option>Donate</option><option>Foster</option></select>
+        <textarea name="message" placeholder="How can we help?" ></textarea>
+        <div style="grid-column:span 2;text-align:right"><button class="cta" type="submit">Send Message</button></div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <small>© <span id="year"></span> HeartPaws • Registered charity</small>
+    </div>
+  </footer>
+
+  <button class="top" aria-label="Back to top">↑</button>
+
+  <script>
+    // Mobile menu
+    const menuBtn = document.querySelector('.menu-btn');
+    const menu = document.getElementById('menu');
+    menuBtn && menuBtn.addEventListener('click', ()=> menu.classList.toggle('open'));
+
+    // Active links on scroll
+    const navLinks = Array.from(document.querySelectorAll('nav a'));
+    const sections = navLinks.map(l=> document.querySelector(l.getAttribute('href'))).filter(Boolean);
+    const io = new IntersectionObserver(entries=>{
+      entries.forEach(e=>{
+        const idx = sections.indexOf(e.target);
+        if(idx>-1){
+          navLinks.forEach(n=>n.classList.remove('active'));
+          if(e.isIntersecting) navLinks[idx].classList.add('active');
+        }
+      })
+    },{threshold:0.35});
+    sections.forEach(s=>io.observe(s));
+
+    // Reveal animations
+    const reveals = document.querySelectorAll('.reveal');
+    const rev = new IntersectionObserver(entries=>{ entries.forEach(en=>{ if(en.isIntersecting) en.target.classList.add('show'); }); },{threshold:0.15});
+    reveals.forEach(r=>rev.observe(r));
+
+    // Donate UI
+    const pills = document.querySelectorAll('.pill[data-amt]');
+    const custom = document.getElementById('customAmt');
+    const preview = document.getElementById('previewAmt');
+    let amount = 1000;
+    function setActivePill(el){ pills.forEach(p=>p.classList.remove('active')); if(el) el.classList.add('active'); }
+    pills.forEach(p=> p.addEventListener('click', ()=>{ amount = Number(p.dataset.amt); setActivePill(p); custom.value=''; preview.textContent = '₹'+amount.toLocaleString(); }));
+    custom && custom.addEventListener('input', ()=>{ setActivePill(null); amount = Number(custom.value) || 0; preview.textContent = amount? '₹'+amount.toLocaleString(): '—'; });
+    document.getElementById('donateBtn').addEventListener('click', ()=>{
+      if(!amount || amount < 50){ alert('Please enter an amount of at least ₹50'); return; }
+      alert('Thanks — you chose to donate ₹'+amount.toLocaleString()+".\nThis demo doesn't process payments. Integrate Stripe/PayPal for live donations.");
+    });
+
+    // Contact form (demo)
+    document.getElementById('contactForm').addEventListener('submit', e=>{
+      e.preventDefault(); const data = new FormData(e.target); alert('Thanks '+ (data.get('name') || 'friend') + '! We received your message.'); e.target.reset();
+    });
+
+    // Back to top
+    const topBtn = document.querySelector('.top');
+    window.addEventListener('scroll', ()=> topBtn.classList.toggle('show', window.scrollY>420));
+    topBtn.addEventListener('click', ()=> window.scrollTo({top:0,behavior:'smooth'}));
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
